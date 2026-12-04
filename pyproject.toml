@@ -1,0 +1,15 @@
+[project]
+name = "ingatubat"
+version = "0.3.0"
+description = "IngatUbat - large-text medication and clinic reminder for grandparents"
+requires-python = ">=3.10"
+dependencies = [
+    "flet==1.1.4",
+]
+
+[tool.flet]
+org = "my.ingatubat"
+product = "IngatUbat"
+
+[tool.flet.app]
+path = "src"

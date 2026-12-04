@@ -1,0 +1,19 @@
+[project]
+name = "ingatubat"
+version = "0.4.0"
+description = "IngatUbat - large-text medication and clinic reminder for grandparents"
+requires-python = ">=3.10"
+dependencies = [
+    "flet==1.1.4",
+    # Phone reminders (flet-android-notifications) are switched off for now:
+    # that plugin needs Android "core library desugaring", which Flet's build
+    # template does not enable, so the APK build fails with it.
+    # "flet-android-notifications",
+]
+
+[tool.flet]
+org = "my.ingatubat"
+product = "IngatUbat"
+
+[tool.flet.app]
+path = "src"

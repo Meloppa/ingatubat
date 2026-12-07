@@ -126,6 +126,7 @@ class State:
     medicines: list[Medicine] = field(default_factory=list)
     appointments: list[Appointment] = field(default_factory=list)
     log: dict[str, str] = field(default_factory=dict)  # "date|med_id|HH:MM" -> taken-at
+    elder_name: str = ""                               # shown in the greeting, e.g. "Nenek Aisyah"
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False)
@@ -137,6 +138,7 @@ class State:
             medicines=[Medicine(**m) for m in d.get("medicines", [])],
             appointments=[Appointment(**a) for a in d.get("appointments", [])],
             log=dict(d.get("log", {})),
+            elder_name=d.get("elder_name", ""),
         )
 
 
